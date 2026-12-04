@@ -1,7 +1,7 @@
 name: Humanlike_Learning
 display_name: Humanlike_Learning
 desc: 给她一条自己的求知线：攒够「想知道」就去学一件事，学到的连同她自己的看法一起记住，聊天时会顺口提起。
-version: 1.8.1
+version: 1.8.2
 author: 噩壤
 repo: ""
 astrbot_version: ">=4.18"

@@ -44,7 +44,7 @@ PLUGIN_NAME = "Humanlike_Learning"
     PLUGIN_NAME,
     "他",
     "给她一条自己的求知线：攒够了就自己去学一件事，学到的连看法一起记住",
-    "1.0.0",
+    "1.8.2",
 )
 class HumanLikeLearning(Star):
     def __init__(self, context: Context, config: AstrBotConfig | None = None) -> None:
