@@ -1,0 +1,224 @@
+{
+  "enabled": {
+    "description": "开启自主学习",
+    "hint": "给她一条自己的求知线：攒够了就自己去学一件事",
+    "type": "bool",
+    "default": true
+  },
+  "need_threshold": {
+    "description": "学习需求门槛",
+    "hint": "需求（0~1）涨到这个值才去学。默认 0.6，越小越常学",
+    "type": "float",
+    "default": 0.6
+  },
+  "growth_per_hour": {
+    "description": "需求每小时涨多少",
+    "hint": "默认 0.05，涨满约 20 小时；学一次回落到三成",
+    "type": "float",
+    "default": 0.05
+  },
+  "daily_cap": {
+    "description": "每天最多学几次",
+    "hint": "默认 3，防刷",
+    "type": "int",
+    "default": 3
+  },
+  "loop_interval_minutes": {
+    "description": "检查间隔（分钟）",
+    "hint": "每隔多久看一次需求够不够。默认 10",
+    "type": "int",
+    "default": 10
+  },
+  "topics": {
+    "description": "话题池",
+    "hint": "逗号分隔。留空则从记忆里找她好奇过的事，再退回内置的几个通用话题",
+    "type": "string",
+    "default": ""
+  },
+  "use_memory_curiosity": {
+    "description": "从记忆里找题目",
+    "hint": "开启后，会去类人记忆库里翻「她好奇过的事」当学习题目（只读，不改记忆库）",
+    "type": "bool",
+    "default": true
+  },
+  "memory_db_path": {
+    "description": "记忆库路径",
+    "hint": "留空自动探测 Humanlike_Memory/memory.db",
+    "type": "string",
+    "default": ""
+  },
+  "inject_enabled": {
+    "description": "把学到的注入上下文",
+    "hint": "最近学的几条会带进对话，聊到时能顺口提起",
+    "type": "bool",
+    "default": true
+  },
+  "inject_count": {
+    "description": "注入几条",
+    "hint": "默认 2，别挤占别的提示词",
+    "type": "int",
+    "default": 2
+  },
+  "inject_chars": {
+    "description": "注入字数上限",
+    "hint": "默认 220",
+    "type": "int",
+    "default": 220
+  },
+  "study_timeout": {
+    "description": "学习调用超时（秒）",
+    "hint": "默认 40",
+    "type": "int",
+    "default": 40
+  },
+  "provider_id": {
+    "description": "用哪个模型",
+    "hint": "留空用当前默认模型；填 AstrBot 里的 provider id 可指定便宜的小模型",
+    "type": "string",
+    "default": ""
+  },
+  "use_drives": {
+    "description": "按内驱/外驱选题",
+    "hint": "开：优先学人格推过来的劲头（内驱/外驱）指向的东西；关：只看记忆里的好奇",
+    "type": "bool",
+    "default": true
+  },
+  "personality_db_path": {
+    "description": "人格库路径",
+    "hint": "留空自动探测 Humanlike_Personality/personality.db",
+    "type": "string",
+    "default": ""
+  },
+  "use_tools": {
+    "description": "学习时允许用工具",
+    "hint": "开：学习时可以查网页、翻记忆等（像人学习时翻书查资料）；工具一次用不了就跳过",
+    "type": "bool",
+    "default": true
+  },
+  "allowed_tools": {
+    "description": "允许的工具（关键词）",
+    "hint": "逗号分隔，按名字匹配（子串）。留空 = 内置白名单：web_search / search / bilibili / recall_memory / recall_detail / who_is / memory_status / history_index / read_saved / who_said / person_profile 等",
+    "type": "string",
+    "default": ""
+  },
+  "deny_tools": {
+    "description": "禁止的工具（关键词）",
+    "hint": "逗号分隔，优先级高于白名单。留空 = 内置黑名单：delete / remove / write / edit / shell / exec / restart / upload / download / send_ / click / keyboard / mouse / screen / install / uninstall / publish 等",
+    "type": "string",
+    "default": ""
+  },
+  "study_tool_rounds": {
+    "description": "最多用几轮工具",
+    "hint": "默认 3，防死循环",
+    "type": "int",
+    "default": 3
+  },
+  "study_tool_timeout": {
+    "description": "单个工具超时（秒）",
+    "hint": "默认 20",
+    "type": "int",
+    "default": 20
+  },
+  "allow_all_tools": {
+    "description": "学习时开放全部工具",
+    "hint": "开：学习时能用到 AstrBot 里所有已注册工具（含删/写/执行/发消息等），自己担风险；关：走下面的白/黑名单",
+    "type": "bool",
+    "default": false
+  },
+  "feed_memory": {
+    "description": "学到的写进记忆库",
+    "hint": "开：每学完一条，写进类人记忆插件的知识库（学科/某人/技能），对话时能被想起来；关：只留在学习库里",
+    "type": "bool",
+    "default": true
+  },
+  "layered_enabled": {
+    "description": "学习分层",
+    "hint": "开：同一条学过的再遇到会变成「再学习」（改错补漏），学得多了变「深度学习」（原理/边界/反例）；关：每次都当第一次学",
+    "type": "bool",
+    "default": true
+  },
+  "deep_rounds": {
+    "description": "第几轮后转深度学习",
+    "hint": "默认 2：同一条学 2 轮以后，下一轮就深挖",
+    "type": "int",
+    "default": 2
+  },
+  "freq_study_enabled": {
+    "description": "频率催学",
+    "hint": "开：反复出现在聊天里、但她还没弄明白的概念，会被拿去学",
+    "type": "bool",
+    "default": true
+  },
+  "freq_mention_threshold": {
+    "description": "出现多少次算「反复」",
+    "hint": "默认 3 次",
+    "type": "int",
+    "default": 3
+  },
+  "freq_conf_threshold": {
+    "description": "把握低于多少算「没弄懂」",
+    "hint": "默认 0.65",
+    "type": "float",
+    "default": 0.65
+  },
+  "self_inject_enabled": {
+    "description": "统一「我」的开头",
+    "hint": "开：学习注入最前面加一行「【我】我是…」",
+    "type": "bool",
+    "default": true
+  },
+  "unknown_priority": {
+    "description": "先学「我不知道」的",
+    "hint": "开：记忆插件记下的「答不上来」优先当学习题目，学完自动标已解决",
+    "type": "bool",
+    "default": true
+  },
+  "unknown_min_asked": {
+    "description": "被问几次才去学",
+    "hint": "默认 2 次",
+    "type": "int",
+    "default": 2
+  },
+  "fail_threshold": {
+    "description": "失败几次就退避",
+    "hint": "同一题连续失败这么多次，停一段时间再试（默认 3）",
+    "type": "int",
+    "default": 3
+  },
+  "fail_backoff_hours": {
+    "description": "退避多久（小时）",
+    "hint": "默认 6 小时",
+    "type": "int",
+    "default": 6
+  },
+  "stale_days": {
+    "description": "没吃透的旧知识多久后重学",
+    "hint": "默认 7 天：把握低于阈值的学过的题，过了这么多天会再学一遍",
+    "type": "int",
+    "default": 7
+  },
+  "stale_conf": {
+    "description": "把握低于多少算没吃透",
+    "hint": "默认 0.7",
+    "type": "float",
+    "default": 0.7
+  },
+  "request_driven": {
+    "description": "被问住就马上去学",
+    "hint": "开：记忆插件判她「不知道」时，学习循环 30 秒内就去补",
+    "type": "bool",
+    "default": true
+  },
+  "request_poll_sec": {
+    "description": "多久看一次急单（秒）",
+    "hint": "默认 30",
+    "type": "int",
+    "default": 30
+  },
+  "diary_inject": {
+    "description": "注入学习日记",
+    "hint": "开：注入里带一句「今天学了 N 条：…」",
+    "type": "bool",
+    "default": true
+  }
+}
