@@ -1,5 +1,12 @@
 # Humanlike_Learning
 
+> **⚠️ 已合并进 [Humanlike_AloneTime](https://github.com/lingchenyinmeng/Humanlike_AloneTime) v2.0.0，本仓库不再单独维护。**
+>
+> 学习功能（求知欲、工具查资料、知识库、`learn_about` / `my_learnings`、`/学习` 命令、学习面板）
+> 已整体迁入 **Humanlike_AloneTime**，并成为独处活动之一「学点东西」；原来的独立学习循环已停用。
+> 数据 `learning.db` 迁到 `plugin_data/Humanlike_AloneTime/learning.db`；旧目录只作为备份保留。
+> 新仓库里有两个页面：**独处日志** 与 **学习**。
+
 给 AstrBot 的机器人一条**自己的求知线**。
 
 配合 `Humanlike_Memory`（记忆）和 `Humanlike_Personality`（人格）用，
